@@ -3385,7 +3385,7 @@ class PGGraphStorage(BaseGraphStorage):
                 )
             except Exception as e:
                 logger.error(f"[{self.workspace}] Error during edge deletion: {str(e)}")
-                raise
+
 
     async def get_nodes_batch(self, node_ids: list[str], batch_size: int = 1000) -> dict[str, dict]:
         """
