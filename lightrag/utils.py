@@ -10,6 +10,7 @@ import logging.handlers
 import os
 import re
 import uuid
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime
 from functools import wraps
@@ -309,7 +310,7 @@ class QueueFullError(Exception):
     pass
 
 
-def priority_limit_async_func_call(max_size: int, max_queue_size: int = 1000):
+def priority_limit_async_func_call(max_size: int, max_queue_size: int = 1000) -> Callable[[Callable], Callable]:
     """
     Enhanced priority-limited asynchronous function call decorator
 
