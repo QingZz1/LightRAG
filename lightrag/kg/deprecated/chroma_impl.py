@@ -1,7 +1,7 @@
 import asyncio
 import os
 from dataclasses import dataclass
-from typing import Any, final
+from typing import Any, Dict, List, final
 import numpy as np
 
 from lightrag.base import BaseVectorStorage
@@ -166,7 +166,7 @@ class ChromaVectorDBStorage(BaseVectorStorage):
 
     async def query(
         self, query: str, top_k: int
-    ) -> list[dict[str, Any]]:
+    ) -> List[Dict[str, Any]]:
         try:
             embedding = await self.embedding_func(
                 [query], _priority=5
